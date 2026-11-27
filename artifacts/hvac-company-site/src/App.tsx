@@ -7,7 +7,6 @@ import NotFound from '@/pages/not-found';
 import heroImage from '@/assets/northstar-living-room.png';
 import storyImage from '@/assets/northstar-home-detail.png';
 import {
-  AirVent,
   ArrowDownRight,
   ArrowRight,
   BadgeCheck,
@@ -21,6 +20,7 @@ import {
   Sun,
   Thermometer,
   Wrench,
+  Waves,
   X,
 } from 'lucide-react';
 import {
@@ -34,7 +34,7 @@ import {
 const queryClient = new QueryClient();
 const phoneNumber = '(555) 014-0187';
 const phoneLink = 'tel:+15550140187';
-const emailAddress = 'hello@northstarhvac.example';
+const emailAddress = 'info@unitedmechanical.example';
 const emailLink = `mailto:${emailAddress}`;
 
 const navItems = [
@@ -43,13 +43,52 @@ const navItems = [
   { href: '/contact', label: 'Contact' },
 ];
 
+function LighthouseMark({ size = 22 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 36 36"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M14 11h8l2 18H12l2-18Z" />
+      <path d="M13 11h10l-1-4h-8l-1 4ZM16 7V4h4v3M18 17v5" />
+      <path d="m13 12-6-3m16 3 6-3" />
+      <path d="M5 32c2.4-1.5 4.6-1.5 7 0s4.6 1.5 7 0 4.6-1.5 7 0 4.6 1.5 7 0" />
+    </svg>
+  );
+}
+
+function TridentMark({ size = 28 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 5v23M8 7c0 6 3 9 8 9s8-3 8-9M8 7l4-4m12 4-4-4M11 24l5 4 5-4" />
+    </svg>
+  );
+}
+
 function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Northstar Heating & Air home" data-testid="link-brand-home">
-      <span className="brand-mark" aria-hidden="true"><AirVent size={22} strokeWidth={1.8} /></span>
+    <Link href="/" className="brand" aria-label="United Mechanical Contractors home" data-testid="link-brand-home">
+      <span className="brand-mark"><LighthouseMark /></span>
       <span>
-        <span className="brand-name">Northstar Heating &amp; Air</span>
-        <span className="brand-sub">Comfort, made simple</span>
+        <span className="brand-name">United Mechanical Contractors</span>
+        <span className="brand-sub">Coastal comfort, made simple</span>
       </span>
     </Link>
   );
@@ -117,7 +156,7 @@ function Footer() {
           <div className="footer-col">
             <h3>Find your way</h3>
             <Link href="/" data-testid="link-footer-home">Home</Link>
-            <Link href="/about" data-testid="link-footer-about">About Northstar</Link>
+            <Link href="/about" data-testid="link-footer-about">About United Mechanical</Link>
             <Link href="/contact" data-testid="link-footer-contact">Contact</Link>
           </div>
           <div className="footer-col">
@@ -128,8 +167,8 @@ function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Northstar Heating &amp; Air</p>
-          <p className="footer-placeholder">Sample business details shown — replace before publishing.</p>
+          <p>© {new Date().getFullYear()} United Mechanical Contractors</p>
+          <p className="footer-placeholder">Sample contact details shown — replace before publishing.</p>
         </div>
       </div>
     </footer>
@@ -140,7 +179,7 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="site-shell">
       <div className="notice-bar" data-testid="text-sample-notice">
-        <strong>Sample website:</strong> business details are placeholders and should be replaced before publishing.
+        <strong>Sample website:</strong> phone, email, and service area are placeholders to replace before publishing.
       </div>
       <Header />
       {children}
@@ -214,10 +253,10 @@ function Home() {
           </div>
           <div className="hero-visual" aria-label="A light-filled, comfortable home interior">
             <div className="hero-photo" style={{ backgroundImage: `url("${heroImage}")` }} role="img" aria-label="Warm, sunlit contemporary home interior" data-testid="img-home-hero" />
-            <div className="hero-stamp" aria-label="Home comfort, made simple">
-              <House size={24} strokeWidth={1.7} aria-hidden="true" />
-              <b>Home comfort, made simple</b>
-              <small>Northstar Heating &amp; Air</small>
+            <div className="hero-stamp" aria-label="Virginia Beach coastal inspiration">
+              <TridentMark size={31} />
+              <b>Comfort by the coast</b>
+              <small>Virginia Beach inspired</small>
             </div>
             <ArrowDownRight className="hero-scribble" strokeWidth={1.3} aria-hidden="true" />
           </div>
@@ -267,7 +306,7 @@ function Home() {
               HVAC can feel complicated. We believe getting help should feel more human: listen first, explain what we find, and talk through the options without the pressure.
             </p>
             <Link href="/about" className="text-link" data-testid="link-home-about">
-              Get to know Northstar <ArrowRight size={17} />
+              Get to know United Mechanical <ArrowRight size={17} />
             </Link>
           </div>
         </div>
@@ -276,21 +315,21 @@ function Home() {
       <section className="values-band">
         <div className="container-wide">
           <div className="values-head">
-            <span className="eyebrow">The Northstar way</span>
-            <h2 className="display">Good work should feel good, too.</h2>
+            <span className="eyebrow">Virginia Beach in the details</span>
+            <h2 className="display">A steady light. An ocean spirit.</h2>
           </div>
           <div className="values-grid">
             <article className="value-item" data-testid="value-listening">
-              <span>01</span><h3>Listen before we suggest.</h3>
-              <p>Every home and comfort concern is different. We start by understanding yours.</p>
+              <span className="value-symbol"><LighthouseMark size={25} /></span><h3>Cape Henry Lighthouse</h3>
+              <p>A coastal beacon inspires clear guidance when it is time to consider your home comfort options.</p>
             </article>
             <article className="value-item" data-testid="value-clarity">
-              <span>02</span><h3>Make the details clear.</h3>
-              <p>Plain-language explanations help you make a decision that feels right for you.</p>
+              <span className="value-symbol"><Waves size={25} strokeWidth={1.7} /></span><h3>Atlantic shoreline</h3>
+              <p>Layered wave shapes and sea-glass colors bring the familiar rhythm of the coast into the design.</p>
             </article>
             <article className="value-item" data-testid="value-care">
-              <span>03</span><h3>Treat home with care.</h3>
-              <p>A visit should be considerate of your space, your time, and your questions.</p>
+              <span className="value-symbol"><TridentMark size={25} /></span><h3>Neptune’s trident</h3>
+              <p>A small trident detail nods to the oceanfront’s unmistakable coastal icon.</p>
             </article>
           </div>
         </div>
@@ -305,7 +344,7 @@ function About() {
     <main>
       <section className="page-hero">
         <div className="container-wide">
-          <span className="eyebrow">About Northstar</span>
+          <span className="eyebrow">About United Mechanical</span>
           <h1 className="display">Here to make home feel more like home.</h1>
           <p>Heating and cooling are part of everyday comfort. We’re here to make getting help feel a little more straightforward.</p>
         </div>
@@ -319,7 +358,7 @@ function About() {
             <span className="eyebrow">What we do</span>
             <h2 className="display">Care for the systems that care for your home.</h2>
             <p>
-              Northstar Heating &amp; Air helps homeowners with heating and air conditioning service, routine maintenance, and conversations about system options.
+              United Mechanical Contractors helps homeowners with heating and air conditioning service, routine maintenance, and conversations about system options.
             </p>
             <p>
               Our approach is simple: understand what is going on, share what we find in everyday language, and help you consider a sensible next step. No jargon required.
@@ -357,7 +396,7 @@ function Contact() {
     <main>
       <section className="page-hero">
         <div className="container-wide">
-          <span className="eyebrow">Contact Northstar</span>
+          <span className="eyebrow">Contact United Mechanical</span>
           <h1 className="display">Let’s make the next step simple.</h1>
           <p>Have a question or need help with your heating or cooling? Reach out by phone or email and tell us a little about what’s going on.</p>
         </div>
@@ -389,7 +428,7 @@ function Contact() {
           <div className="map-art" role="img" aria-label="Illustrated local service area map" data-testid="img-service-area-map" />
           <span className="eyebrow">Close to home</span>
           <h2 id="area-heading">Local comfort, nearby.</h2>
-          <p>Northstar Heating &amp; Air serves [Your City] and nearby communities. Get in touch to ask whether your home is in the service area.</p>
+          <p>United Mechanical Contractors serves [Your City] and nearby communities. Get in touch to ask whether your home is in the service area.</p>
           <div className="area-chips" aria-label="Service area">
             <span className="area-chip">[Your City]</span>
             <span className="area-chip">Nearby communities</span>

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "HVAC Company Website"
+description = "A customer-facing website for a local heating and air conditioning business, with company information, services, and contact details."
+version = "1.0.0"
+id = "artifacts/hvac-company-site"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18474
+
+[services.development]
+run = "pnpm --filter @workspace/hvac-company-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hvac-company-site", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/hvac-company-site/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18474"
+BASE_PATH = "/"

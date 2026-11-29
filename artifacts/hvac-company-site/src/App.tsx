@@ -33,7 +33,7 @@ const queryClient = new QueryClient();
 const businessName = 'United Mechanical Contractors';
 const phoneNumber = '+1 (757) 468-6646';
 const phoneLink = 'tel:+17574686646';
-const emailAddress = 'shayan.acmt@gmail.com';
+const emailAddress = 'prezumicinc@cox.net';
 const emailLink = `mailto:${emailAddress}`;
 const serviceArea = 'Virginia Beach and the Norfolk area';
 

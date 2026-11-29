@@ -239,7 +239,7 @@ function Home() {
         <div className="container-wide hero-grid">
           <div className="hero-copy">
             <span className="eyebrow">Commercial HVAC &amp; mechanical contracting</span>
-            <h1 className="display">Mechanical systems built for <em>business.</em></h1>
+            <h1 className="display">United Mechanical Contractors Inc.</h1>
             <p className="hero-intro">
               Commercial HVAC and mechanical support for businesses, facilities, and project teams—with clear communication from the first conversation.
             </p>

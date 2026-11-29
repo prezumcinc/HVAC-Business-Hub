@@ -30,10 +30,12 @@ import {
 } from 'wouter';
 
 const queryClient = new QueryClient();
-const phoneNumber = '(555) 014-0187';
-const phoneLink = 'tel:+15550140187';
-const emailAddress = 'info@unitedmechanical.example';
+const businessName = 'United Mechanical Contractors';
+const phoneNumber = '+1 (757) 468-6646';
+const phoneLink = 'tel:+17574686646';
+const emailAddress = 'shayan.acmt@gmail.com';
 const emailLink = `mailto:${emailAddress}`;
+const serviceArea = 'Virginia Beach and the Norfolk area';
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -82,11 +84,11 @@ function TridentMark({ size = 28 }: { size?: number }) {
 
 function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="United Mechanical Contractors home" data-testid="link-brand-home">
+    <Link href="/" className="brand" aria-label={`${businessName} home`} data-testid="link-brand-home">
       <span className="brand-mark"><LighthouseMark /></span>
       <span>
-        <span className="brand-name">United Mechanical Contractors</span>
-        <span className="brand-sub">Commercial HVAC &amp; mechanical</span>
+        <span className="brand-name">{businessName}</span>
+        <span className="brand-sub">Commercial HVAC · {serviceArea}</span>
       </span>
     </Link>
   );
@@ -114,10 +116,16 @@ function Header() {
       <div className="container-wide header-inner">
         <Brand />
         <nav className="nav-links" aria-label="Main navigation">{links}</nav>
-        <a className="header-call" href={phoneLink} data-testid="link-header-phone">
-          <Phone size={17} className="header-call-icon" aria-hidden="true" />
-          <span>{phoneNumber}</span>
-        </a>
+        <div className="header-actions">
+          <a className="header-email" href={emailLink} aria-label={`Email ${businessName}`} data-testid="link-header-email">
+            <Mail size={17} className="header-call-icon" aria-hidden="true" />
+            <span>{emailAddress}</span>
+          </a>
+          <a className="header-call" href={phoneLink} aria-label={`Call ${businessName} at ${phoneNumber}`} data-testid="link-header-phone">
+            <Phone size={17} className="header-call-icon" aria-hidden="true" />
+            <span>{phoneNumber}</span>
+          </a>
+        </div>
         <button
           type="button"
           className="mobile-menu-button"
@@ -135,6 +143,9 @@ function Header() {
           {links}
           <a className="button-primary" href={phoneLink} onClick={() => setMenuOpen(false)} data-testid="link-mobile-call">
             <Phone size={16} /> Call {phoneNumber}
+          </a>
+          <a className="button-outline mobile-email" href={emailLink} onClick={() => setMenuOpen(false)} data-testid="link-mobile-email">
+            <Mail size={16} /> Email us
           </a>
         </nav>
       )}
@@ -154,19 +165,18 @@ function Footer() {
           <div className="footer-col">
             <h3>Find your way</h3>
             <Link href="/" data-testid="link-footer-home">Home</Link>
-            <Link href="/about" data-testid="link-footer-about">About United Mechanical</Link>
+            <Link href="/about" data-testid="link-footer-about">About {businessName}</Link>
             <Link href="/contact" data-testid="link-footer-contact">Contact</Link>
           </div>
           <div className="footer-col">
             <h3>Get in touch</h3>
             <a href={phoneLink} data-testid="link-footer-phone">{phoneNumber}</a>
             <a href={emailLink} data-testid="link-footer-email">{emailAddress}</a>
-            <span>[Your Service Area]</span>
+            <span>{serviceArea}</span>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} United Mechanical Contractors</p>
-          <p className="footer-placeholder">Sample phone, email, and service area — replace before publishing.</p>
+          <p>© {new Date().getFullYear()} {businessName}</p>
         </div>
       </div>
     </footer>
@@ -176,9 +186,6 @@ function Footer() {
 function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="site-shell">
-      <div className="notice-bar" data-testid="text-sample-notice">
-        <strong>Sample website:</strong> phone, email, and service area are placeholders to replace before publishing.
-      </div>
       <Header />
       {children}
       <Footer />
@@ -246,7 +253,7 @@ function Home() {
             </div>
             <div className="hero-note">
               <span className="hero-note-mark"><MapPin size={15} /></span>
-              Serving [Your Service Area]
+              Serving {serviceArea}
             </div>
           </div>
           <div className="hero-visual" aria-label="Commercial building mechanical systems">
@@ -254,7 +261,7 @@ function Home() {
             <div className="hero-stamp" aria-label="Virginia Beach coastal inspiration">
               <TridentMark size={31} />
               <b>Built for business</b>
-              <small>Virginia Beach inspired</small>
+              <small>{businessName}</small>
             </div>
             <ArrowDownRight className="hero-scribble" strokeWidth={1.3} aria-hidden="true" />
           </div>
@@ -304,7 +311,7 @@ function Home() {
               Commercial mechanical work depends on good coordination. We focus on understanding the facility, communicating the scope, and helping clients make informed decisions about their HVAC systems.
             </p>
             <Link href="/about" className="text-link" data-testid="link-home-about">
-              Get to know United Mechanical <ArrowRight size={17} />
+              Get to know {businessName} <ArrowRight size={17} />
             </Link>
           </div>
         </div>
@@ -342,9 +349,9 @@ function About() {
     <main>
       <section className="page-hero">
         <div className="container-wide">
-          <span className="eyebrow">About United Mechanical</span>
+          <span className="eyebrow">About {businessName}</span>
           <h1 className="display">Commercial HVAC, approached with clarity.</h1>
-          <p>United Mechanical Contractors supports businesses and commercial facilities with HVAC and mechanical contracting services.</p>
+          <p>{businessName} supports businesses and commercial facilities with HVAC and mechanical contracting services across {serviceArea}.</p>
         </div>
       </section>
       <section className="about-intro">
@@ -356,7 +363,7 @@ function About() {
             <span className="eyebrow">What we do</span>
             <h2 className="display">Mechanical work for the places where business happens.</h2>
             <p>
-              United Mechanical Contractors is focused on commercial HVAC and mechanical work. We work with business owners, facility teams, and project partners on the systems that keep commercial spaces operating.
+              {businessName} is focused on commercial HVAC and mechanical work. We work with business owners, facility teams, and project partners on the systems that keep commercial spaces operating.
             </p>
             <p>
               Every building and project has its own requirements. We start by understanding the needs, communicating clearly, and discussing practical next steps for the work.
@@ -394,7 +401,7 @@ function Contact() {
     <main>
       <section className="page-hero">
         <div className="container-wide">
-          <span className="eyebrow">Contact United Mechanical</span>
+          <span className="eyebrow">Contact {businessName}</span>
           <h1 className="display">Let’s talk about your facility or project.</h1>
           <p>Contact United Mechanical Contractors about commercial HVAC service, mechanical work, or an upcoming project.</p>
         </div>
@@ -403,7 +410,7 @@ function Contact() {
         <div className="contact-details">
           <span className="eyebrow">We’re easy to reach</span>
           <h2 className="display">Start with a conversation.</h2>
-          <p>Tell us about your building, equipment, or project. Phone and email below are sample contact details.</p>
+          <p>Tell us about your building, equipment, or project. Reach us by phone or email.</p>
           <div className="contact-methods">
             <div className="contact-method" data-testid="contact-phone">
               <Phone size={21} className="contact-method-icon" aria-hidden="true" />
@@ -415,18 +422,15 @@ function Contact() {
             </div>
             <div className="contact-method" data-testid="contact-area">
               <MapPin size={21} className="contact-method-icon" aria-hidden="true" />
-              <div><small>Service area</small><strong>[Your Service Area]</strong></div>
+              <div><small>Service area</small><strong>{serviceArea}</strong></div>
             </div>
-          </div>
-          <div className="placeholder-warning" role="note" data-testid="text-contact-placeholder">
-            These are sample placeholders. Replace the phone, email, and service area with current business details before publishing.
           </div>
         </div>
         <aside className="service-area-card" aria-labelledby="area-heading">
           <div className="systems-art" role="img" aria-label="Abstract commercial mechanical system illustration" data-testid="img-commercial-systems" />
           <span className="eyebrow">Commercial mechanical support</span>
           <h2 id="area-heading">Built for business environments.</h2>
-          <p>We support commercial HVAC needs for the people responsible for buildings, operations, and projects.</p>
+          <p>We support commercial HVAC needs across {serviceArea} for the people responsible for buildings, operations, and projects.</p>
           <div className="area-chips" aria-label="Commercial clients">
             <span className="area-chip">Business owners</span>
             <span className="area-chip">Facility teams</span>

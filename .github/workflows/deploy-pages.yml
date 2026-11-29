@@ -43,7 +43,7 @@ jobs:
         run: pnpm --filter @workspace/hvac-company-site run build
         env:
           PORT: "18474"
-          BASE_PATH: "/HVAC-Business-Hub/"
+          BASE_PATH: "/"
 
       - name: Support direct page routes
         run: cp artifacts/hvac-company-site/dist/public/index.html artifacts/hvac-company-site/dist/public/404.html

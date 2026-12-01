@@ -36,6 +36,8 @@ const phoneLink = 'tel:+17574686646';
 const emailAddress = 'prezumicinc@cox.net';
 const emailLink = `mailto:${emailAddress}`;
 const serviceArea = 'Southeast Virginia';
+const businessAddress =
+  '4940 Rutherford Rd. Suite 207, Virginia Beach, VA 23455';
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -173,6 +175,7 @@ function Footer() {
             <a href={phoneLink} data-testid="link-footer-phone">{phoneNumber}</a>
             <a href={emailLink} data-testid="link-footer-email">{emailAddress}</a>
             <span>{serviceArea}</span>
+            <span>{businessAddress}</span>
           </div>
         </div>
         <div className="footer-bottom">

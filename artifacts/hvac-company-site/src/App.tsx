@@ -174,7 +174,6 @@ function Footer() {
             <h3>Get in touch</h3>
             <a href={phoneLink} data-testid="link-footer-phone">{phoneNumber}</a>
             <a href={emailLink} data-testid="link-footer-email">{emailAddress}</a>
-            <span>{serviceArea}</span>
             <span>{businessAddress}</span>
           </div>
         </div>

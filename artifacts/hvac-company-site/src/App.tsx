@@ -284,7 +284,7 @@ function Home() {
           <div className="section-heading">
             <div>
               <span className="eyebrow">Mechanical services</span>
-              <h2 className="display" id="services-heading">Support for the systems your business depends on.</h2>
+              <h2 className="display" id="services-heading">Support for the systems that you depend on.</h2>
             </div>
             <p>From HVAC service to mechanical project needs, start with a straightforward conversation about your building.</p>
           </div>

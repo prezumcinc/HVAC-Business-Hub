@@ -353,7 +353,7 @@ function About() {
         <div className="container-wide">
           <span className="eyebrow">About {businessName}</span>
           <h1 className="display">Commercial HVAC, approached with clarity.</h1>
-          <p>{businessName} supports businesses and commercial facilities with HVAC and mechanical contracting services across {serviceArea}.</p>
+          <p>Since 1998, United Mechanical Contractors has supported residents, businesses, and commercial facilities with HVAC and mechanical contracting services across southeastern Virginia.</p>
         </div>
       </section>
       <section className="about-intro">

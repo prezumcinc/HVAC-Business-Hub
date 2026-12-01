@@ -1,1 +1,1 @@
-- [Commercial customer focus](customer-focus.md) — United Mechanical Contractors serves commercial HVAC and mechanical clients, not homeowners.
+- [Customer focus and history](customer-focus.md) — United Mechanical Contractors serves residents and businesses; its public copy says it has supported the area since 1998.

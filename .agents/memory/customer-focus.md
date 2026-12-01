@@ -1,10 +1,10 @@
 ---
-name: Commercial customer focus
-description: United Mechanical Contractors serves commercial HVAC and mechanical clients, not residential homeowners.
+name: Customer focus and history
+description: United Mechanical Contractors serves residential and commercial customers, with public copy dating its support back to 1998.
 ---
 
-United Mechanical Contractors is primarily a commercial HVAC and mechanical contractor serving businesses, commercial facilities, and project teams—not residential homeowners.
+United Mechanical Contractors provides HVAC and mechanical support for residents, businesses, and commercial facilities across southeastern Virginia. The user states that the business has supported customers since 1998.
 
-**Why:** the user explicitly clarified the business's customer focus.
+**Why:** the user requested residential and commercial service language and supplied the “Since 1998” history for the About page.
 
-**How to apply:** Keep site copy, imagery, service categories, and future feature ideas focused on commercial facilities and mechanical contracting; do not frame it as homeowner service.
+**How to apply:** Represent both residential and business customers in future public-facing copy, and use the 1998 history when describing the company.

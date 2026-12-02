@@ -225,7 +225,7 @@ const services = [
   },
   {
     name: 'Preventive maintenance',
-    description: 'Planned equipment care to support reliable day-to-day building operations.',
+    description: 'Planned equipment care to support reliable day-to-day operations.',
     icon: Wrench,
   },
   {

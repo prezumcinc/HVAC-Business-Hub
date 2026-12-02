@@ -31,6 +31,7 @@ import {
 
 const queryClient = new QueryClient();
 const businessName = 'United Mechanical Contractors';
+const brandName = 'United Mechanical Contractors Inc.';
 const phoneNumber = '+1 (757) 468-6646';
 const phoneLink = 'tel:+17574686646';
 const emailAddress = 'prezumicinc@cox.net';
@@ -86,11 +87,11 @@ function TridentMark({ size = 28 }: { size?: number }) {
 
 function Brand() {
   return (
-    <Link href="/" className="brand" aria-label={`${businessName} home`} data-testid="link-brand-home">
+    <Link href="/" className="brand" aria-label={`${brandName} home`} data-testid="link-brand-home">
       <span className="brand-mark"><LighthouseMark /></span>
       <span>
-        <span className="brand-name">{businessName}</span>
-        <span className="brand-sub">Commercial HVAC · {serviceArea}</span>
+        <span className="brand-name">{brandName}</span>
+        <span className="brand-sub">Residential &amp; Commercial HVAC - {serviceArea}</span>
       </span>
     </Link>
   );

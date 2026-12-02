@@ -214,8 +214,8 @@ function CallToAction() {
 
 const services = [
   {
-    name: 'Commercial HVAC',
-    description: 'Heating and cooling service for offices, retail spaces, and other commercial facilities.',
+    name: 'Residential & Commercial HVAC',
+    description: 'Heating and cooling service for residences, offices, retail spaces, and other commercial facilities.',
     icon: Building2,
   },
   {
